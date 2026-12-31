@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Écouter l'œuvre</title>
+<style>
+  :root { --papier:#f4f3ee; --encre:#22313a; --doux:#5b6a72; --trait:#c9cfcd; --bleu:#25607a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--papier); color:var(--encre); font:1.0625rem/1.6 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; }
+  main { max-width:68rem; margin:auto; padding:1.25rem 1.25rem 3rem; display:grid; gap:1.75rem; }
+  img { display:block; width:100%; max-height:72vh; object-fit:contain; }
+  h1 { font-size:clamp(1.8rem,5vw,2.6rem); line-height:1.15; font-weight:500; margin:0 0 .5rem; text-wrap:balance; }
+  p { margin:0 0 1rem; max-width:36rem; }
+  .noms, .fiche { color:var(--doux); }
+  .lecteur { display:flex; align-items:center; gap:1rem; margin:1.5rem 0; }
+  #jouer { flex:none; width:4rem; height:4rem; border:0; border-radius:50%; background:var(--bleu); color:#fff; cursor:pointer; display:grid; place-items:center; }
+  #jouer:hover { background:#1b4a5f; }
+  :focus-visible { outline:3px solid var(--bleu); outline-offset:3px; }
+  #jouer svg { width:1.6rem; height:1.6rem; fill:currentColor; }
+  .piste { flex:1; min-width:0; }
+  input[type=range] { width:100%; height:1.75rem; margin:0; accent-color:var(--bleu); }
+  .temps { display:flex; justify-content:space-between; font-size:.9rem; color:var(--doux); font-variant-numeric:tabular-nums; }
+  a { color:var(--bleu); }
+  [hidden] { display:none !important; }
+  @media (min-width:56rem) { main { grid-template-columns:3fr 2fr; align-items:center; min-height:100vh; padding:2rem; gap:3rem; } main.seul { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main id="page">
+  <img id="image" alt="">
+  <section>
+    <h1 id="titre"></h1>
+    <p class="noms" id="noms"></p>
+    <div class="lecteur" id="lecteur">
+      <button id="jouer" type="button" aria-label="Écouter la musique"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icone" d="M7 4v16l13-8z"/></svg></button>
+      <div class="piste">
+        <input id="position" type="range" min="0" max="1000" value="0" aria-label="Position dans la musique">
+        <div class="temps"><span id="ecoule">0:00</span><span id="total"></span></div>
+      </div>
+    </div>
+    <p id="souci" role="status" hidden></p>
+    <p id="texte"></p>
+    <p class="fiche" id="fiche"></p>
+  </section>
+</main>
+<audio id="son" preload="metadata"></audio>
+<script src="oeuvres.js"></script>
+<script src="commun.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const o = trouverOeuvre();
+  const mmss = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+  const souci = (t) => { $("souci").textContent = t; $("souci").hidden = false; };
+
+  if (!o) {
+    $("page").className = "seul";
+    $("image").hidden = $("lecteur").hidden = true;
+    $("titre").textContent = "Cette œuvre est introuvable";
+    souci("Scanne de nouveau le code au dos du tableau, ou écris à l'atelier qui te l'a vendu.");
+  } else {
+    document.title = o.titre + " · " + ATELIER.nom;
+    $("image").src = o.image;
+    $("image").alt = o.description;
+    $("titre").textContent = o.titre;
+    $("noms").textContent = "Peinture : " + o.peintre + ". Musique : " + o.compositeur + ".";
+    $("texte").textContent = o.texte;
+    $("fiche").textContent = [o.technique, o.format, o.annee].filter(Boolean).join(", ");
+    const son = $("son"), barre = $("position");
+    let glisse = false;
+    son.onloadedmetadata = () => { if (isFinite(son.duration)) $("total").textContent = mmss(son.duration); };
+    son.ontimeupdate = () => {
+      if (glisse || !son.duration) return;
+      barre.value = 1000 * son.currentTime / son.duration;
+      $("ecoule").textContent = mmss(son.currentTime);
+    };
+    son.onplay = son.onpause = () => {
+      $("icone").setAttribute("d", son.paused ? "M7 4v16l13-8z" : "M6 4h4v16H6zM14 4h4v16h-4z");
+      $("jouer").setAttribute("aria-label", son.paused ? "Écouter la musique" : "Mettre en pause");
+    };
+    son.onerror = () => { $("lecteur").hidden = true; souci("La musique ne se charge pas. Vérifie la connexion, puis recharge la page."); };
+    $("jouer").onclick = () => son.paused ? son.play().catch(() => {}) : son.pause();
+    barre.oninput = () => { glisse = true; if (son.duration) $("ecoule").textContent = mmss(barre.value / 1000 * son.duration); };
+    barre.onchange = () => { if (son.duration) son.currentTime = barre.value / 1000 * son.duration; glisse = false; };
+    son.src = o.musique;
+  }
+</script>
+</body>
+</html>

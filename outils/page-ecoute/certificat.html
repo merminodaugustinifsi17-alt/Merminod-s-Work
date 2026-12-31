@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificat à imprimer</title>
+<style>
+  @page { size:A5 landscape; margin:0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#dfe4e3; color:#22313a; font:11pt/1.5 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; }
+  .outils { padding:1rem; text-align:center; }
+  button { font:inherit; padding:.6rem 1.2rem; border:0; border-radius:4px; background:#25607a; color:#fff; cursor:pointer; }
+  .carte { width:210mm; height:148mm; margin:0 auto 2rem; padding:16mm; background:#fff; display:grid; grid-template-columns:1fr 42mm; grid-template-rows:1fr auto; gap:8mm 12mm; }
+  h1 { font-size:23pt; line-height:1.15; font-weight:500; margin:0 0 6mm; }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:1.5mm 6mm; margin:0; }
+  dt { color:#5b6a72; } dd { margin:0; }
+  .qr svg { width:42mm; height:42mm; display:block; }
+  .qr p { font-size:9.5pt; margin:3mm 0 0; }
+  .signatures { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:12mm; }
+  .signatures div { border-top:1px solid #22313a; padding-top:2mm; font-size:9.5pt; }
+  @media print { body { background:#fff; } .outils { display:none; } .carte { margin:0; } }
+</style>
+</head>
+<body>
+<div class="outils"><p id="avis"></p><button id="imprimer" type="button">Imprimer</button></div>
+<article class="carte" id="carte">
+  <div><h1 id="titre"></h1><dl id="fiche"></dl></div>
+  <div class="qr"><div id="code"></div><p id="invite"></p></div>
+  <div class="signatures"><div>Signature de la peintre</div><div>Signature du compositeur</div></div>
+</article>
+<script src="qrcode.js"></script>
+<script src="oeuvres.js"></script>
+<script src="commun.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const o = trouverOeuvre();
+  $("imprimer").onclick = () => print();
+  if (!o) {
+    $("carte").hidden = true; $("carte").style.display = "none"; $("imprimer").hidden = true;
+    $("avis").textContent = "Choisis une œuvre en ajoutant ?o=identifiant à la fin de l'adresse.";
+  } else {
+    $("titre").textContent = o.titre;
+    const lignes = [["Peinture originale", o.peintre], ["Musique originale", o.compositeur], ["Technique", o.technique], ["Format", o.format], ["Année", o.annee]];
+    for (const [nom, valeur] of lignes) {
+      if (!valeur) continue;
+      const dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = nom; dd.textContent = valeur; $("fiche").append(dt, dd);
+    }
+    if (ATELIER.adresse) {
+      const lien = new URL(ATELIER.adresse); lien.searchParams.set("o", o.id);
+      const qr = qrcode(0, "M"); qr.addData(lien.href); qr.make();
+      $("code").innerHTML = qr.createSvgTag({ scalable: true, margin: 0 });
+      $("invite").textContent = "Scanner pour écouter la musique de ce tableau.";
+      $("avis").textContent = "Le code mène à " + lien.href + ". Scanne-le avec un téléphone avant d'imprimer.";
+    } else {
+      $("avis").textContent = "Aucun QR code : l'adresse publique est vide dans oeuvres.js.";
+    }
+  }
+</script>
+</body>
+</html>
