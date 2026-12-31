@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de prix</title>
+<style>
+  :root { --papier:#f4f3ee; --encre:#22313a; --doux:#5b6a72; --trait:#c9cfcd; --bleu:#25607a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--papier); color:var(--encre); font:1rem/1.5 system-ui,sans-serif; }
+  main { max-width:64rem; margin:auto; padding:2rem 1.25rem 4rem; }
+  h1 { font-size:1.8rem; margin:0 0 .5rem; } h2 { font-size:1.1rem; margin:1.5rem 0 .5rem; }
+  p { max-width:40rem; } .note { color:var(--doux); font-size:.92rem; }
+  .grille { display:grid; gap:2rem; }
+  label { display:grid; grid-template-columns:1fr 7rem; gap:1rem; align-items:center; padding:.35rem 0; }
+  label.case { grid-template-columns:auto 1fr; justify-content:start; gap:.6rem; }
+  input[type=number] { font:inherit; width:100%; padding:.45rem; text-align:right; border:1px solid #7d8a90; border-radius:4px; background:#fff; color:inherit; }
+  :focus-visible { outline:3px solid var(--bleu); outline-offset:2px; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  td { padding:.5rem 0; border-bottom:1px solid var(--trait); } td:last-child { text-align:right; white-space:nowrap; }
+  tr.reste td { font-weight:700; font-size:1.25rem; border-bottom:0; }
+  @media (min-width:52rem) { .grille { grid-template-columns:1fr 1fr; gap:4rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Que reste-t-il sur une vente ?</h1>
+  <p>Change les nombres à gauche, le résultat suit. Ce sont des estimations pour une vente en France, avant impôt sur le revenu et sans compter votre temps.</p>
+  <div class="grille">
+    <form id="f">
+      <h2>La vente (€)</h2>
+      <label>Prix du tableau avec sa musique <input type="number" name="prix" value="100" min="0" step="1"></label>
+      <label>Port payé par l'acheteur <input type="number" name="port" value="10.09" min="0" step="0.01"></label>
+      <label>Port payé à La Poste <input type="number" name="envoi" value="10.09" min="0" step="0.01"></label>
+      <label>Papier, passe-partout, emballage <input type="number" name="fournitures" value="10" min="0" step="0.5"></label>
+      <h2>Les frais Etsy</h2>
+      <label>Transaction (%) <input type="number" name="transaction" value="6.5" min="0" step="0.01"></label>
+      <label>Paiement (%) <input type="number" name="paiement" value="4" min="0" step="0.01"></label>
+      <label>Paiement, part fixe (€) <input type="number" name="fixe" value="0.30" min="0" step="0.01"></label>
+      <label>Frais réglementaires (%) <input type="number" name="reglementaire" value="1.14" min="0" step="0.01"></label>
+      <label>Annonce (€) <input type="number" name="annonce" value="0.18" min="0" step="0.01"></label>
+      <label>TVA sur ces frais (%) <input type="number" name="tva" value="20" min="0" step="0.1"></label>
+      <label class="case"><input type="checkbox" name="pub"> <span>Vente venue d'une publicité Etsy hors site (15 % de plus)</span></label>
+      <h2>Le reste</h2>
+      <label>Cotisations sociales (% des recettes) <input type="number" name="cotisations" value="13.04" min="0" step="0.01"></label>
+      <label>Part de la peintre (%) <input type="number" name="part" value="50" min="0" max="100" step="1"></label>
+      <label>Revenu visé par mois (€) <input type="number" name="objectif" value="1000" min="0" step="50"></label>
+    </form>
+    <section aria-live="polite">
+      <h2>Le résultat</h2>
+      <table>
+        <tr><td>Payé par l'acheteur</td><td id="recu"></td></tr>
+        <tr><td>Frais Etsy</td><td id="etsy"></td></tr>
+        <tr><td>Envoi</td><td id="rEnvoi"></td></tr>
+        <tr><td>Fournitures</td><td id="rFournitures"></td></tr>
+        <tr><td>Cotisations</td><td id="rCotisations"></td></tr>
+        <tr class="reste"><td>Reste à partager</td><td id="reste"></td></tr>
+      </table>
+      <p id="partage"></p>
+      <p id="mois"></p>
+      <p class="note">Le partage 50/50 est un point de départ, pas une décision. La TVA à 20 % et les cotisations à 13,04 % sont des hypothèses prudentes à faire confirmer. Sources et dates : dossier « etapes », fichier 6.</p>
+    </section>
+  </div>
+</main>
+<script>
+  function calculer(v) {
+    const recu = v.prix + v.port;
+    const taux = v.transaction + v.paiement + v.reglementaire + (v.pub ? 15 : 0);
+    const etsy = (recu * taux / 100 + v.fixe + v.annonce) * (1 + v.tva / 100);
+    const cotisations = recu * v.cotisations / 100;
+    return { recu, etsy, cotisations, reste: recu - etsy - v.envoi - v.fournitures - cotisations };
+  }
+  const f = document.getElementById("f");
+  const euros = (n) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+  const ecrire = (id, t) => { document.getElementById(id).textContent = t; };
+  function afficher() {
+    const v = { pub: f.elements.pub.checked };
+    for (const c of f.querySelectorAll("input[type=number]")) v[c.name] = Number(c.value) || 0;
+    const r = calculer(v);
+    ecrire("recu", euros(r.recu)); ecrire("etsy", euros(-r.etsy)); ecrire("rEnvoi", euros(-v.envoi));
+    ecrire("rFournitures", euros(-v.fournitures)); ecrire("rCotisations", euros(-r.cotisations)); ecrire("reste", euros(r.reste));
+    if (r.reste > 0) {
+      ecrire("partage", "Peintre : " + euros(r.reste * v.part / 100) + ". Compositeur : " + euros(r.reste * (100 - v.part) / 100) + ".");
+      ecrire("mois", "Pour dégager " + euros(v.objectif) + " par mois à partager, il faudrait " + Math.ceil(v.objectif / r.reste) + " ventes par mois.");
+    } else {
+      ecrire("partage", "À ce prix, la vente ne rapporte rien.");
+      ecrire("mois", "");
+    }
+  }
+  f.oninput = afficher; f.onsubmit = (e) => e.preventDefault(); afficher();
+</script>
+</body>
+</html>
