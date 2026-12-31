@@ -51,9 +51,13 @@ Propose ensuite une seule modification prioritaire. Si tu n'entends pas bien un 
 
 Gemini peut se tromper à l'écoute. Ton oreille et celle de la peintre décident.
 
+## Ensuite, les autres morceaux
+
+Le premier sert à vérifier que l'idée touche quelqu'un. Écris ensuite une dizaine de pièces de deux minutes au maximum d'après des aquarelles existantes. Choisis d'abord ce qui les relie avec le [guide de direction artistique](../guides/direction-artistique.md) : une série se raconte plus facilement que dix morceaux séparés.
+
 ## C'est fini quand
 
-- [ ] La peintre a donné son accord pour ce premier essai.
+- [ ] La peintre a donné son accord pour ce premier essai. Montrer le tableau en public demande un second accord, clair.
 - [ ] La photo est nette et les couleurs ressemblent au tableau.
 - [ ] Le morceau est exporté en WAV (archive) et en MP3 (écoute).
 - [ ] Une personne extérieure a regardé et écouté, et tu as noté sa réaction exacte.

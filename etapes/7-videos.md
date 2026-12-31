@@ -1,6 +1,8 @@
 # 7. Les vidéos
 
-**Résultat :** deux vidéos courtes par semaine pendant trois mois. C'est là que les gens entendent la musique.
+**Résultat :** deux vidéos courtes par semaine. C'est là que les gens entendent la musique.
+
+Commence dès tes premiers morceaux, avant la boutique. Le choix du compte et les idées sont dans le [guide TikTok et Instagram](../guides/tiktok-instagram.md).
 
 ## Filmer
 

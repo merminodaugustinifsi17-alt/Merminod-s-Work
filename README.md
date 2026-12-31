@@ -6,7 +6,12 @@ Une aquarelle peinte à la main, une musique originale composée pour elle, vend
 
 ## Commence ici
 
-Fais l'[étape 1](etapes/1-premiere-oeuvre.md) avec une seule aquarelle. Tant qu'il n'existe pas un tableau avec sa musique, à regarder et à écouter, le reste ne sert à rien.
+L'ordre choisi : la musique, puis TikTok, puis Instagram, puis la boutique.
+
+1. **Un premier morceau**, avec l'[étape 1](etapes/1-premiere-oeuvre.md). Fais-le écouter avant d'écrire les autres.
+2. **Une dizaine de morceaux** de deux minutes au maximum, avec le [guide de direction artistique](guides/direction-artistique.md). Les huit meilleurs iront dans le test.
+3. **TikTok, puis Instagram**, avec le [guide des réseaux](guides/tiktok-instagram.md). Aucun tableau n'est montré avant l'accord de la peintre.
+4. **Dix conversations** avec des acheteurs possibles, avec le [guide du public](guides/public-et-expositions.md), avant toute dépense.
 
 | Étape | Qui | Résultat attendu | Coût |
 |---|---|---|---|
@@ -16,10 +21,17 @@ Fais l'[étape 1](etapes/1-premiere-oeuvre.md) avec une seule aquarelle. Tant qu
 | [4. Les photos et les fiches](etapes/4-photos-et-fiches.md) | Compositeur | 8 fiches en français et en anglais | 0 € |
 | [5. La page d'écoute](etapes/5-page-ecoute.md) | Compositeur | Une page par œuvre et son certificat | Nom de domaine et hébergement, prix à vérifier |
 | [6. La boutique Etsy](etapes/6-boutique-etsy.md) | Compositeur et gestion | 8 œuvres en vente | Environ 1,50 € d'annonces, plus les frais d'ouverture |
-| [7. Les vidéos](etapes/7-videos.md) | Peintre et compositeur | Deux vidéos courtes par semaine | 0 € |
+| [7. Les vidéos](etapes/7-videos.md), dès les premiers morceaux | Peintre et compositeur | Deux vidéos courtes par semaine | 0 € |
 | [8. Le bilan](etapes/8-bilan.md) | Tous les trois | Continuer, corriger ou arrêter | 0 € |
 
-Les étapes 2 et 3 peuvent avancer pendant que la musique s'écrit. Aucune vente avant la fin de l'étape 3.
+Les étapes 2, 3 et 7 avancent pendant que la musique s'écrit. Aucune vente avant la fin de l'étape 3.
+
+## Les guides
+
+- [Les outils IA](guides/outils-ia.md) : lequel pour quoi, les prix, ce qui peut être automatisé.
+- [TikTok, puis Instagram](guides/tiktok-instagram.md) : le compte, les idées de vidéos, le rythme.
+- [Trouver le public](guides/public-et-expositions.md) : public catholique, Paris, acheteurs étrangers, expositions.
+- [La direction artistique](guides/direction-artistique.md) : trois directions, dix morceaux, des pistes pour améliorer l'idée.
 
 ## Les outils déjà prêts
 
